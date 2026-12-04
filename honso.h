@@ -1,7 +1,7 @@
 #ifndef honso_h
 #define honso_h
 #include<iostream>
-#include "phanso.h.cpp"
+#include "phanso.h"
 typedef long long ll;
 using namespace std;
 struct honso : phanso {
@@ -21,11 +21,7 @@ honso operator/(honso a, honso b);
 bool operator==(honso a, honso b);
 bool operator!=(honso a, honso b);
 
-honso operator-(honso a) {
-	return chuyen_phanso_sang_honso(-chuyen_honso_sang_phan_so(a));
-}
-bool operator==(honso a, int n) {
-	return chuyen_honso_sang_phan_so(a) == n;
-}
+honso operator-(honso b) 
+bool operator==(honso a, int n) 
 
 #endif

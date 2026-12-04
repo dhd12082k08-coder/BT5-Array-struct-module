@@ -1,4 +1,5 @@
 #include"phanso.h"
+#include<cstdlib>
 using namespace std;
 typedef long long ll;
 ll ucln(ll a, ll b) {
@@ -6,8 +7,10 @@ ll ucln(ll a, ll b) {
 	return ucln(b, a % b);
 }
 void rutgon_phanso(phanso& a) {
-	a.tu /= ucln(a.tu, a.mau);
-	a.mau /= ucln(a.tu, a.mau);
+	ll u = ucln(llabs(a.tu), llabs(a.mau));
+	if (u == 0)return;
+	a.tu /= u;
+	a.mau /= u;
 	if (a.mau < 0) {
 		a.tu = -a.tu;
 		a.mau = -a.mau;
@@ -27,6 +30,13 @@ ostream& operator<<(ostream& os, phanso a) {
 	}
 	else os << a.tu / a.mau;
 	return os;
+}
+phanso operator-(phanso a, phanso b) {
+	phanso hieu;
+	hieu.tu = a.tu * b.mau - b.tu * a.mau;
+	hieu.mau = a.mau * b.mau;
+	rutgon_phanso(hieu);
+	return hieu;
 }
 phanso operator+(phanso a, phanso b) {
 	phanso tong;

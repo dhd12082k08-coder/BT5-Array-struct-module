@@ -40,26 +40,26 @@ ostream& operator<<(ostream& os, honso& b) {
 	return os;
 }
 honso operator+(honso a, honso b) {
-	return chuyen_phanso_sang_honso(chuyen_honso_sang_phan_so(a) + chuyen_honso_sang_phan_so(b));
+	return chuyen_phanso_sang_honso(chuyen_honso_sang_phanso(a) + chuyen_honso_sang_phanso(b));
 }
 honso operator-(honso a, honso b) {
-	return chuyen_phanso_sang_honso(chuyen_honso_sang_phan_so(a) - chuyen_honso_sang_phan_so(b));
+	return chuyen_phanso_sang_honso(chuyen_honso_sang_phanso(a) - chuyen_honso_sang_phanso(b));
 }
 honso operator*(honso a, honso b) {
-	return chuyen_phanso_sang_honso(chuyen_honso_sang_phan_so(a) * chuyen_honso_sang_phan_so(b));
+	return chuyen_phanso_sang_honso(chuyen_honso_sang_phanso(a) * chuyen_honso_sang_phanso(b));
 }
 honso operator/(honso a, honso b) {
-	return chuyen_phanso_sang_honso(chuyen_honso_sang_phan_so(a) / chuyen_honso_sang_phan_so(b));
+	return chuyen_phanso_sang_honso(chuyen_honso_sang_phanso(a) / chuyen_honso_sang_phanso(b));
 }
 bool operator==(honso a, honso b) {
-	return chuyen_honso_sang_phan_so(a) == chuyen_honso_sang_phan_so(b);
+	return chuyen_honso_sang_phanso(a) == chuyen_honso_sang_phanso(b);
 }
 bool operator!=(honso a, honso b) {
 	return !(a == b);
 }
 honso operator-(honso a) {
-	return chuyen_phanso_sang_honso(-chuyen_honso_sang_phan_so(a));
+	return chuyen_phanso_sang_honso(-chuyen_honso_sang_phanso(a));
 }
 bool operator==(honso a, int n) {
-	return chuyen_honso_sang_phan_so(a) == n;
+	return chuyen_honso_sang_phanso(a) == n;
 }
