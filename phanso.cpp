@@ -58,3 +58,13 @@ bool operator==(phanso a, phanso b) {
 	return a.tu * b.mau == a.mau * b.tu;
 }
 bool operator!=(phanso a, phanso b) {
+	return !(a == b);
+}
+phanso operator-(phanso a) {
+	a.tu = -a.tu;
+	return a;
+}
+bool operator==(phanso a, int n) {
+	rutgon_phanso(a);
+	return a.tu == n * a.mau;
+}

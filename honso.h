@@ -21,4 +21,11 @@ honso operator/(honso a, honso b);
 bool operator==(honso a, honso b);
 bool operator!=(honso a, honso b);
 
+honso operator-(honso a) {
+	return chuyen_phanso_sang_honso(-chuyen_honso_sang_phan_so(a));
+}
+bool operator==(honso a, int n) {
+	return chuyen_honso_sang_phan_so(a) == n;
+}
+
 #endif

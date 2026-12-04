@@ -18,5 +18,6 @@ phanso operator/(phanso a, phanso b);
 
 bool operator==(phanso a, phanso b);
 bool operator!=(phanso a, phanso b);
-
+phanso operator-(phanso a);
+bool operator==(phanso a, int n);
 #endif
