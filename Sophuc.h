@@ -2,7 +2,6 @@
 #include <iostream>
 #include <istream>
 #include <ostream>
-using namespace std;
 struct Sophuc
 {
     double thuc;
@@ -12,15 +11,15 @@ struct Sophuc
     // - Số Phức vì nghiệm ở solver.h là x = -b/a
     Sophuc operator-() const;
     // Tính tổng
-    Sophuc operator+(const Sophuc &So2);
+    Sophuc operator+(const Sophuc &So2) const;
     // Tính hiệu
-    Sophuc operator-(const Sophuc &So2);
+    Sophuc operator-(const Sophuc &So2) const;
     // Tính tích
-    Sophuc operator*(const Sophuc &So2);
+    Sophuc operator*(const Sophuc &So2) const;
     // Tính thương
-    Sophuc operator/(const Sophuc &So2);
+    Sophuc operator/(const Sophuc &So2) const;
     // Xử lý sai số thực Epsilon
-    bool operator==(const Sophuc &So2);
+    bool operator==(const Sophuc &So2) const;
 };
-inline istream &operator>>(istream &in, Sophuc &z);
-inline ostream &operator<<(ostream &out, const Sophuc &z);
+std::istream &operator>>(std::istream &in, Sophuc &z);
+std::ostream &operator<<(std::ostream &out, const Sophuc &z);
