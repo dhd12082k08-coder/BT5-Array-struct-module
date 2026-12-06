@@ -22,7 +22,7 @@ void xemLichSu() {
         cout << "Chua co lich su luu\n";
         return;
     }
-    cout << "Lich su giai;
+    cout << "Lich su giai\n";
          << f.rdbuf();
 }
 int main()
