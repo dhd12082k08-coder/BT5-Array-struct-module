@@ -19,11 +19,39 @@ void luuLichSu(const string &noiDung) {
 void xemLichSu() { 
     ifstream f(File_lich_su);
     if(!f) {
-        cout << "Chua co lich su luu\n";
+        cout << "Chua ghi lich su luu\n";
         return;
     }
     cout << "Lich su giai\n";
          << f.rdbuf();
+}
+template <typename T>
+void giaiTrenLoaiMien <int loaiPt, const string &loaiMien) {
+    T a{}, b{}, c{}, d{}, x{};
+    ketQua kq;
+    ofstringstream chuoiTam; // in ra màn hình và lưu vào file .txt
+    chuoiTam << "Mien: " << loaiMien << "\n";
+    if (loaiPt == 1) {
+        cout << "Nhap he so a,b: \n";
+        cin >> a >> b;
+        chuoiTam << "Ax + B = 0\n" << "A = " << a << "\nB = " << b << "\n";
+        kq = giaiPT1ve (a,b,x);
+    }
+    else {
+    cout << "Nhap vao cac he so A,B,C,D: \n";
+    cin >> a >> b >> c >> d;
+    chuoiTam << "Ax + B = Cx + D\n" << "A = " << a << "\nB = " << b << "\nC = " << c << "\n D = " << d << "\n";
+    kq = giaiPt2ve (a,b,c,d,x);
+    }
+    chuoiTam << "Ket qua = ";
+    if (kq = ketqua::Nghiemduynhat) 
+        chuoiTam << "x = " << x << "\n"; 
+    if else (kq = ketqua::Vosonghiem) 
+        chuoiTam << "Vo so nghiem\n";
+    else 
+        chuoiTam << "Vo nghiem\n";
+    cout << chuoiTam.str() << endl;
+    luuLichSu(chuoiTam.str());
 }
 int main()
 {
@@ -42,36 +70,4 @@ int main()
     cout << "\n4.Mien so thuc";
     cout << "\n5.Mien Ma tran vuong cap \n";
     cin >> loaiMien;
-    switch (loaiPt)
-    {
-    case 1:
-        switch (loaiMien)
-        {
-        case 1: // Miền phân số
-        {
-            double a, b; // Đổi double thành Phanso khi hoàn thàn phần phân số.
-            cout << "Nhap he so a va b";
-            cin >> a >> b;
-            ketQua kq = giaiPT1ve(a, b, x);
-            cout << "Ket qua: ";
-            if (kq == ketQua::Nghiemduynhat)
-            {
-                cout << "x = " << x;
-            }
-            else if (kq == ketQua::Vonghiem)
-            {
-                cout << "Vo nghiem";
-            }
-            else
-            {
-                cout << "Vo so nghiem";
-            }
-            cout << endl;
-            break;
-        }
-        case 2: // Miền hỗn số
-        {
-        }
-        }
-    }
 }
