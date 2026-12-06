@@ -1,11 +1,32 @@
 #include <iostream>
+#include <fstream>
+#include <sstream>
 #include <string>
 #include "Solver.h"
+#include "phanso.h"
+#include "honso.h"
+#include "sophuc.h"
+#include "matran.h"
 using namespace std;
+const string File_lich_su = "lichsu.txt";
+void luuLichSu(const string &noiDung) {
+    oftream f(Lich_su,ios::app);
+    if (f)
+        f << noiDung << "\n";
+    else
+        cout << "Khong ghi duoc file lich su\n";
+}
+void xemLichSu() { 
+    ifstream f(File_lich_su);
+    if(!f) {
+        cout << "Chua co lich su luu\n";
+        return;
+    }
+    cout << "Lich su giai;
+         << f.rdbuf();
+}
 int main()
 {
-    // x lưu nghiệm pt
-    double x;
     int loaiPt;
     // Chọn loại pt cần giải trước
     cout << "Chon loai phuong trinh can giai:";
