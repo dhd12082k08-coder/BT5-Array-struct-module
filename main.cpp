@@ -5,7 +5,7 @@
 #include "Solver.h"
 #include "phanso.h"
 #include "honso.h"
-#include "sophuc.h"
+#include "Sophuc.h"
 #include "matran.h"
 using namespace std;
 const string File_lich_su = "lichsu.txt";
