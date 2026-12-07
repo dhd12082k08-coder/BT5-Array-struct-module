@@ -1,7 +1,7 @@
 #include"honso.h"
 using namespace std;
 
-phanso chuyen_honso_sang_phan_so(honso b) {
+phanso chuyen_honso_sang_phanso(honso b) {
 	phanso a;
 	if (b.pn >= 0) {
 		a.tu = b.pn * b.mau + b.tu;
@@ -33,7 +33,7 @@ istream& operator>>(istream& is, honso& b) {
 	return is;
 }
 ostream& operator<<(ostream& os, honso& a) {
-	honso b = chuyen_phanso_sang_honso(chuyen_honso_sang_phan_so(a));
+	honso b = chuyen_phanso_sang_honso(chuyen_honso_sang_phanso(a));
 	if (b.tu == 0)os << b.pn;
 	else if (b.pn == 0)os << b.tu << "/" << b.mau;
 	else os << b.pn << " " << b.tu << "/" << b.mau;
