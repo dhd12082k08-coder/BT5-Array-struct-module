@@ -21,7 +21,7 @@ honso operator/(honso a, honso b);
 bool operator==(honso a, honso b);
 bool operator!=(honso a, honso b);
 
-honso operator-(honso b) 
-bool operator==(honso a, int n) 
+honso operator-(honso b);
+bool operator==(honso a, int n);
 
 #endif
