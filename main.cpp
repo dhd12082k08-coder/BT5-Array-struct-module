@@ -55,19 +55,44 @@ void giaiTrenLoaiMien <int loaiPt, const string &loaiMien) {
 }
 int main()
 {
-    int loaiPt;
-    // Chọn loại pt cần giải trước
-    cout << "Chon loai phuong trinh can giai:";
-    cout << "\n1. Phuong trinh bac nhat 1 ve: Ax + B = 0";
-    cout << "\n2. Phuong trinh bac nhat 2 ve: Ax + B = Cx + D\n";
-    cin >> loaiPt;
-    // Đến chọn loại miền cho phương trình
-    int loaiMien;
-    cout << "Chon mien cho phuong trinh cua ban:";
-    cout << "\n1.Mien phan so";
-    cout << "\n2.Mien hon so";
-    cout << "\n3.Mien so phuc";
-    cout << "\n4.Mien so thuc";
-    cout << "\n5.Mien Ma tran vuong cap \n";
-    cin >> loaiMien;
+    int chonHanhDong;
+    do {
+        cout << "Menu";
+        cout << "\n1. Phuong trinh bac nhat 1 ve: Ax + B = 0";
+        cout << "\n2. Phuong trinh bac nhat 2 ve: Ax + B = Cx + D";
+        cout << "\n3. Xem lich su";
+        cout << "\n0. Thoat";
+        cout << "\nChon: ";
+    if (!(cin >> chonHanhDong))
+        break;
+    if (chonHanhDong == 1 || chonHanhDong == 2) {
+        int mien;
+        cout << "Chon mien: \n";
+        cout << "1. Phan so\n";
+        cout << "2. Hon so\n";
+        cout << "3. So phuc\n";
+        cout << "4. So thuc\n";
+        cout << "5. Ma tran vuong cap n\n";
+        cout << "Chon: ";
+        cin >> mien;
+        switch (mien) {
+            case 1: giaiTrenLoaiMien<phanso> (chonHanhDong, "Phan so");
+            break;
+            case 2: giaiTrenLoaiMien<honso> (chonHanhDong, "Hon so");
+            break;
+            case 3: giaiTrenLoaiMien<Sophuc> (chonHanhDong, "So phuc");
+            break;
+            case 4: giaiTrenLoaiMien<double> (chonHanhDong, "So thuc");
+            break;
+            case 5: giaiTrenLoaiMien<matran> (chonHanhDong, "Ma tran vuong");
+            break;
+            default : cout << "Mien khong hop le \n";
+        }
+    }
+    else if (chonHanhDong == 3) 
+        xemLichSu();
+    else if (chonHanhDong != 0)
+        cout << "Lua chon khong hop le";
+    } while (chonHanhDong != 0);
+    return 0;
 }
