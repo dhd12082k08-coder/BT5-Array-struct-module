@@ -8,7 +8,7 @@ struct honso : phanso {
 	ll pn;
 };
 phanso chuyen_honso_sang_phanso(honso b);
-honso chuyen_phanso_sang_honso(phanso b);
+honso chuyen_phanso_sang_honso(phanso a);
 
 istream& operator>>(istream& is, honso& a);
 ostream& operator<<(ostream& os, honso a);
