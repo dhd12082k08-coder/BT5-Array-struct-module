@@ -32,7 +32,7 @@ istream& operator>>(istream& is, honso& b) {
 	do { is >> b.pn >> b.tu >> b.mau; } while (is && b.mau == 0);
 	return is;
 }
-ostream& operator<<(ostream& os, honso& a) {
+ostream& operator<<(ostream& os, honso a) {
 	honso b = chuyen_phanso_sang_honso(chuyen_honso_sang_phanso(a));
 	if (b.tu == 0)os << b.pn;
 	else if (b.pn == 0)os << b.tu << "/" << b.mau;
