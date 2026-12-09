@@ -6,11 +6,11 @@
 #include "phanso.h"
 #include "honso.h"
 #include "Sophuc.h"
-#include "matran.h"
+#include "ma_tran.h"
 using namespace std;
 const string File_lich_su = "lichsu.txt";
 void luuLichSu(const string &noiDung) {
-    oftream f(Lich_su,ios::app);
+    oftream f(File_lich_su,ios::app);
     if (f)
         f << noiDung << "\n";
     else
@@ -22,14 +22,14 @@ void xemLichSu() {
         cout << "Chua ghi lich su luu\n";
         return;
     }
-    cout << "Lich su giai\n";
+    cout << "Lich su giai\n"
          << f.rdbuf();
 }
 template <typename T>
-void giaiTrenLoaiMien <int loaiPt, const string &loaiMien) {
+void giaiTrenLoaiMien (int loaiPt, const string &loaiMien) {
     T a{}, b{}, c{}, d{}, x{};
     ketQua kq;
-    ofstringstream chuoiTam; // in ra màn hình và lưu vào file .txt
+    ostringstream chuoiTam; // in ra màn hình và lưu vào file .txt
     chuoiTam << "Mien: " << loaiMien << "\n";
     if (loaiPt == 1) {
         cout << "Nhap he so a,b: \n";
@@ -41,12 +41,12 @@ void giaiTrenLoaiMien <int loaiPt, const string &loaiMien) {
     cout << "Nhap vao cac he so A,B,C,D: \n";
     cin >> a >> b >> c >> d;
     chuoiTam << "Ax + B = Cx + D\n" << "A = " << a << "\nB = " << b << "\nC = " << c << "\n D = " << d << "\n";
-    kq = giaiPt2ve (a,b,c,d,x);
+    kq = giaiT2ve (a,b,c,d,x);
     }
     chuoiTam << "Ket qua = ";
-    if (kq = ketqua::Nghiemduynhat) 
+    if (kq == ketqua::Nghiemduynhat) 
         chuoiTam << "x = " << x << "\n"; 
-    if else (kq = ketqua::Vosonghiem) 
+    if else (kq == ketqua::Vosonghiem) 
         chuoiTam << "Vo so nghiem\n";
     else 
         chuoiTam << "Vo nghiem\n";
@@ -84,7 +84,7 @@ int main()
             break;
             case 4: giaiTrenLoaiMien<double> (chonHanhDong, "So thuc");
             break;
-            case 5: giaiTrenLoaiMien<matran> (chonHanhDong, "Ma tran vuong");
+            case 5: giaiTrenLoaiMien<ma_tran> (chonHanhDong, "Ma tran vuong");
             break;
             default : cout << "Mien khong hop le \n";
         }
