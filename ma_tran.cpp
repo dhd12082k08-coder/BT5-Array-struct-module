@@ -94,3 +94,6 @@ ma_tran tim_X_2 (ma_tran A, ma_tran B, ma_tran C, ma_tran D){
     X = ma_tran_nghich_dao (A - C) * (D - B);
     return X; 
 }
+ma_tran operator/ (ma_tran X, ma_tran Y) {
+    return ma_tran_nghich_dao;
+}
