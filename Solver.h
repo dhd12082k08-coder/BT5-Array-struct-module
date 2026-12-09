@@ -1,9 +1,9 @@
 #pragma once
 #include <cmath>
 const double Epsilon = 1e-9;
-inline bool laKhong(double v) return {std::fabs(v) < Epsilon; } //so sánh khi có sai số
+inline bool laKhong(double v) { return {std::fabs(v) < Epsilon; } //so sánh khi có sai số
 template <typename T>
-bool laKhong(const T &v) {return v == 0}
+bool laKhong(const T &v) {return v == 0};
 enum class ketQua // Ở đây dùng enum class vì mỗi pt chỉ được 1 trong 3 trường hợp bên dưới
 {
     Nghiemduynhat,
