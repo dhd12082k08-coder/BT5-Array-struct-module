@@ -41,7 +41,7 @@ void giaiTrenLoaiMien (int loaiPt, const string &loaiMien) {
     cout << "Nhap vao cac he so A,B,C,D: \n";
     cin >> a >> b >> c >> d;
     chuoiTam << "Ax + B = Cx + D\n" << "A = " << a << "\nB = " << b << "\nC = " << c << "\n D = " << d << "\n";
-    kq = giaiT2ve (a,b,c,d,x);
+    kq = giaiPt2ve (a,b,c,d,x);
     }
     chuoiTam << "Ket qua = ";
     if (kq == ketqua::Nghiemduynhat) 
