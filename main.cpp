@@ -25,7 +25,8 @@ void xemLichSu() {
     cout << "Lich su giai\n"
          << f.rdbuf();
 }
-template <typename T>
+inline bool nghiemKhongHopLe (const ma_tran &x) { return x.n == 0}
+template <typename T> bool nghiemKhongHopLe( const &T) {return false;}
 void giaiTrenLoaiMien (int loaiPt, const string &loaiMien) {
     T a{}, b{}, c{}, d{}, x{};
     ketQua kq;
@@ -44,7 +45,9 @@ void giaiTrenLoaiMien (int loaiPt, const string &loaiMien) {
     kq = giaiPt2ve (a,b,c,d,x);
     }
     chuoiTam << "Ket qua = ";
-    if (kq == ketqua::Nghiemduynhat) 
+    if (kq == ketqua::Nghiemduynhat && nghiemKhongHopLe(x))
+        chuoiTam << "Ma tran he so khong kha nghich";
+    else if (kq == ketqua::Nghiemduynhat) 
         chuoiTam << "x = " << x << "\n"; 
     if else (kq == ketqua::Vosonghiem) 
         chuoiTam << "Vo so nghiem\n";
