@@ -27,7 +27,7 @@ ketQua giaiPT1ve(T a, T b, T &x) // Hàm giải pt bậc nhất một ẩn và 1
     }
 }
 template <typename T>
-ketQua giaiT2ve(T a, T b, T c, T d, T &x1) // Hàm giải pt bậc nhất 2 vế Ax + B = Cx + D
+ketQua giaiPt2ve(T a, T b, T c, T d, T &x1) // Hàm giải pt bậc nhất 2 vế Ax + B = Cx + D
 {
     if (laKhong(a - c))
         if (laKhong(b - d))

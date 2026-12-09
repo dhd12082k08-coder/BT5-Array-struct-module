@@ -6,11 +6,11 @@
 #include "phanso.h"
 #include "honso.h"
 #include "Sophuc.h"
-#include "matran.h"
+#include "ma_tran.h"
 using namespace std;
 const string File_lich_su = "lichsu.txt";
 void luuLichSu(const string &noiDung) {
-    oftream f(Lich_su,ios::app);
+    oftream f(File_lich_su,ios::app);
     if (f)
         f << noiDung << "\n";
     else
@@ -22,14 +22,15 @@ void xemLichSu() {
         cout << "Chua ghi lich su luu\n";
         return;
     }
-    cout << "Lich su giai\n";
+    cout << "Lich su giai\n"
          << f.rdbuf();
 }
-template <typename T>
-void giaiTrenLoaiMien <int loaiPt, const string &loaiMien) {
+inline bool nghiemKhongHopLe (const ma_tran &x) { return x.n == 0}
+template <typename T> bool nghiemKhongHopLe( const &T) {return false;}
+void giaiTrenLoaiMien (int loaiPt, const string &loaiMien) {
     T a{}, b{}, c{}, d{}, x{};
     ketQua kq;
-    ofstringstream chuoiTam; // in ra màn hình và lưu vào file .txt
+    ostringstream chuoiTam; // in ra màn hình và lưu vào file .txt
     chuoiTam << "Mien: " << loaiMien << "\n";
     if (loaiPt == 1) {
         cout << "Nhap he so a,b: \n";
@@ -44,9 +45,11 @@ void giaiTrenLoaiMien <int loaiPt, const string &loaiMien) {
     kq = giaiPt2ve (a,b,c,d,x);
     }
     chuoiTam << "Ket qua = ";
-    if (kq = ketqua::Nghiemduynhat) 
+    if (kq == ketqua::Nghiemduynhat && nghiemKhongHopLe(x))
+        chuoiTam << "Ma tran he so khong kha nghich";
+    else if (kq == ketqua::Nghiemduynhat) 
         chuoiTam << "x = " << x << "\n"; 
-    if else (kq = ketqua::Vosonghiem) 
+    if else (kq == ketqua::Vosonghiem) 
         chuoiTam << "Vo so nghiem\n";
     else 
         chuoiTam << "Vo nghiem\n";
@@ -55,19 +58,44 @@ void giaiTrenLoaiMien <int loaiPt, const string &loaiMien) {
 }
 int main()
 {
-    int loaiPt;
-    // Chọn loại pt cần giải trước
-    cout << "Chon loai phuong trinh can giai:";
-    cout << "\n1. Phuong trinh bac nhat 1 ve: Ax + B = 0";
-    cout << "\n2. Phuong trinh bac nhat 2 ve: Ax + B = Cx + D\n";
-    cin >> loaiPt;
-    // Đến chọn loại miền cho phương trình
-    int loaiMien;
-    cout << "Chon mien cho phuong trinh cua ban:";
-    cout << "\n1.Mien phan so";
-    cout << "\n2.Mien hon so";
-    cout << "\n3.Mien so phuc";
-    cout << "\n4.Mien so thuc";
-    cout << "\n5.Mien Ma tran vuong cap \n";
-    cin >> loaiMien;
+    int chonHanhDong;
+    do {
+        cout << "Menu";
+        cout << "\n1. Phuong trinh bac nhat 1 ve: Ax + B = 0";
+        cout << "\n2. Phuong trinh bac nhat 2 ve: Ax + B = Cx + D";
+        cout << "\n3. Xem lich su";
+        cout << "\n0. Thoat";
+        cout << "\nChon: ";
+    if (!(cin >> chonHanhDong))
+        break;
+    if (chonHanhDong == 1 || chonHanhDong == 2) {
+        int mien;
+        cout << "Chon mien: \n";
+        cout << "1. Phan so\n";
+        cout << "2. Hon so\n";
+        cout << "3. So phuc\n";
+        cout << "4. So thuc\n";
+        cout << "5. Ma tran vuong cap n\n";
+        cout << "Chon: ";
+        cin >> mien;
+        switch (mien) {
+            case 1: giaiTrenLoaiMien<phanso> (chonHanhDong, "Phan so");
+            break;
+            case 2: giaiTrenLoaiMien<honso> (chonHanhDong, "Hon so");
+            break;
+            case 3: giaiTrenLoaiMien<Sophuc> (chonHanhDong, "So phuc");
+            break;
+            case 4: giaiTrenLoaiMien<double> (chonHanhDong, "So thuc");
+            break;
+            case 5: giaiTrenLoaiMien<ma_tran> (chonHanhDong, "Ma tran vuong");
+            break;
+            default : cout << "Mien khong hop le \n";
+        }
+    }
+    else if (chonHanhDong == 3) 
+        xemLichSu();
+    else if (chonHanhDong != 0)
+        cout << "Lua chon khong hop le";
+    } while (chonHanhDong != 0);
+    return 0;
 }

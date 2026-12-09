@@ -45,9 +45,20 @@ struct ma_tran {
         }
         return C;
     }
+    ma_tran operator-() const {            // đổi dấu
+    ma_tran C; C.n = n;
+    for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) C.a[i][j] = -a[i][j];
+    return C;
+}
+    bool operator==(int v) const {         // so sánh với 0
+        for (int i = 0; i < n; i++) for (int j = 0; j < n; j++)
+            if (fabs(a[i][j] - v) > 1e-9) return false;
+        return true;
+    }
 };
 
-istream& operator >> (istream &is, ma_tran &A){
+inline istream& operator >> (istream &is, ma_tran &A){
+    is >> A.n;
     for (int i = 0; i < A.n; i++){
         for (int j = 0; j < A.n; j++){
             is >> A.a[i][j];
@@ -56,7 +67,7 @@ istream& operator >> (istream &is, ma_tran &A){
     return is;
 }
 
-ostream& operator << (ostream &os, ma_tran A){
+inline ostream& operator << (ostream &os, ma_tran A){
     for (int i = 0; i < A.n; i++){
         for (int j = 0; j < A.n; j++){
             os << A.a[i][j] << " ";
@@ -73,5 +84,6 @@ ma_tran ma_tran_nghich_dao (ma_tran A);
 ma_tran doi (ma_tran A);
 ma_tran tim_X_1 (ma_tran A, ma_tran B);
 ma_tran tim_X_2 (ma_tran A, ma_tran B, ma_tran C, ma_tran D);
+ma_tran operator/ (ma_tran X,ma_tran Y);
 
 #endif
