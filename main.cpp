@@ -40,17 +40,17 @@ void giaiTrenLoaiMien (int loaiPt, const string &loaiMien) {
         kq = giaiPT1ve (a,b,x);
     }
     else {
-    cout << "Nhap vao cac he so A,B,C,D: \n";
-    cin >> a >> b >> c >> d;
-    chuoiTam << "Ax + B = Cx + D\n" << "A = " << a << "\nB = " << b << "\nC = " << c << "\n D = " << d << "\n";
-    kq = giaiPt2ve (a,b,c,d,x);
+        cout << "Nhap vao cac he so A,B,C,D: \n";
+        cin >> a >> b >> c >> d;
+        chuoiTam << "Ax + B = Cx + D\n" << "A = " << a << "\nB = " << b << "\nC = " << c << "\n D = " << d << "\n";
+        kq = giaiPt2ve (a,b,c,d,x);
     }
     chuoiTam << "Ket qua = ";
     if (kq == ketQua::Nghiemduynhat && nghiemKhongHopLe(x))
         chuoiTam << "Ma tran he so khong kha nghich";
     else if (kq == ketQua::Nghiemduynhat) 
         chuoiTam << "x = " << x << "\n"; 
-    if else (kq == ua::Vosonghiem) 
+    else if (kq == ketQua::Vosonghiem) 
         chuoiTam << "Vo so nghiem\n";
     else 
         chuoiTam << "Vo nghiem\n";
