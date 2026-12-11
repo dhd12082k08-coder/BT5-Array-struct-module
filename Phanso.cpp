@@ -2,13 +2,16 @@
 #include <cstdlib>
 using namespace std;
 typedef long long ll;
+
+// Tim uoc chung lon nhat (thuat toan Euclid)
 ll ucln(ll a, ll b)
 {
 	if (b == 0)
 		return a;
 	return ucln(b, a % b);
 }
-void rutgon_phanso(Phanso &a)
+// Rut gon phan so toi gian va chuan hoa dau (mau luon duong)
+void rutgon_phanso(Phanso& a)
 {
 	ll u = ucln(llabs(a.tu), llabs(a.mau));
 	if (u == 0)
@@ -21,7 +24,8 @@ void rutgon_phanso(Phanso &a)
 		a.mau = -a.mau;
 	}
 }
-istream &operator>>(istream &is, Phanso &a)
+// Nhap: tu, mau (mau = 0 thi nhap lai)
+istream& operator>>(istream& is, Phanso& a)
 {
 	do
 	{
@@ -30,7 +34,8 @@ istream &operator>>(istream &is, Phanso &a)
 	rutgon_phanso(a);
 	return is;
 }
-ostream &operator<<(ostream &os, Phanso a)
+// Xuat phan so, neu chia het thi in so nguyen (vd 4/2 -> 2)
+ostream& operator<<(ostream& os, Phanso a)
 {
 	rutgon_phanso(a);
 	if (a.tu % a.mau != 0)
@@ -41,6 +46,7 @@ ostream &operator<<(ostream &os, Phanso a)
 		os << a.tu / a.mau;
 	return os;
 }
+// Tru hai phan so: a/b - c/d = (ad - bc)/bd
 Phanso operator-(Phanso a, Phanso b)
 {
 	Phanso hieu;
@@ -49,6 +55,7 @@ Phanso operator-(Phanso a, Phanso b)
 	rutgon_phanso(hieu);
 	return hieu;
 }
+// Cong hai phan so: a/b + c/d = (ad + bc)/bd
 Phanso operator+(Phanso a, Phanso b)
 {
 	Phanso tong;
@@ -57,6 +64,7 @@ Phanso operator+(Phanso a, Phanso b)
 	rutgon_phanso(tong);
 	return tong;
 }
+// Nhan hai phan so: tu nhan tu, mau nhan mau
 Phanso operator*(Phanso a, Phanso b)
 {
 	Phanso tich;
@@ -65,6 +73,7 @@ Phanso operator*(Phanso a, Phanso b)
 	rutgon_phanso(tich);
 	return tich;
 }
+// Chia hai phan so: nhan voi nghich dao (chia cho 0 thi tra ve 0)
 Phanso operator/(Phanso a, Phanso b)
 {
 	Phanso thuong;
@@ -81,6 +90,7 @@ Phanso operator/(Phanso a, Phanso b)
 	}
 	return thuong;
 }
+// So sanh bang nhan cheo: a/b == c/d <=> ad == bc
 bool operator==(Phanso a, Phanso b)
 {
 	return a.tu * b.mau == a.mau * b.tu;
@@ -89,11 +99,13 @@ bool operator!=(Phanso a, Phanso b)
 {
 	return !(a == b);
 }
+// Doi dau (cho -b trong Solver)
 Phanso operator-(Phanso a)
 {
 	a.tu = -a.tu;
 	return a;
 }
+// So sanh voi so nguyen (cho a == 0 trong Solver)
 bool operator==(Phanso a, int n)
 {
 	rutgon_phanso(a);
