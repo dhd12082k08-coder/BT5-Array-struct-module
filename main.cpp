@@ -10,7 +10,7 @@
 using namespace std;
 const string File_lich_su = "lichsu.txt";
 void luuLichSu(const string &noiDung) {
-    oftream f(File_lich_su,ios::app);
+    ofstream f(File_lich_su,ios::app);
     if (f)
         f << noiDung << "\n";
     else
@@ -25,7 +25,7 @@ void xemLichSu() {
     cout << "Lich su giai\n"
          << f.rdbuf();
 }
-inline bool nghiemKhongHopLe (const ma_tran &x) { return x.n == 0}
+inline bool nghiemKhongHopLe (const ma_tran &x) { return x.n == 0;}
 template <typename T> bool nghiemKhongHopLe( const T &) {return false;}
 template <typename T>
 void giaiTrenLoaiMien (int loaiPt, const string &loaiMien) {
@@ -46,11 +46,11 @@ void giaiTrenLoaiMien (int loaiPt, const string &loaiMien) {
     kq = giaiPt2ve (a,b,c,d,x);
     }
     chuoiTam << "Ket qua = ";
-    if (kq == ketqua::Nghiemduynhat && nghiemKhongHopLe(x))
+    if (kq == ketQua::Nghiemduynhat && nghiemKhongHopLe(x))
         chuoiTam << "Ma tran he so khong kha nghich";
-    else if (kq == ketqua::Nghiemduynhat) 
+    else if (kq == ketQua::Nghiemduynhat) 
         chuoiTam << "x = " << x << "\n"; 
-    if else (kq == ketqua::Vosonghiem) 
+    if else (kq == ua::Vosonghiem) 
         chuoiTam << "Vo so nghiem\n";
     else 
         chuoiTam << "Vo nghiem\n";
