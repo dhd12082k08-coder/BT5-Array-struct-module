@@ -1,7 +1,7 @@
 #ifndef Honso_h
 #define Honso_h
 #include <iostream>
-#include "phanso.h"
+#include "Phanso.h"
 typedef long long ll;
 using namespace std;
 struct Honso : Phanso
