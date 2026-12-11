@@ -1,65 +1,88 @@
-#include"honso.h"
+#include "Honso.h"
 using namespace std;
 
-phanso chuyen_honso_sang_phanso(honso b) {
-	phanso a;
-	if (b.pn >= 0) {
+Phanso chuyen_honso_sang_phanso(Honso b)
+{
+	Phanso a;
+	if (b.pn >= 0)
+	{
 		a.tu = b.pn * b.mau + b.tu;
 	}
-	else a.tu = b.pn * b.mau - b.tu;
+	else
+		a.tu = b.pn * b.mau - b.tu;
 	a.mau = b.mau;
 	rutgon_phanso(a);
 	return a;
 }
-honso chuyen_phanso_sang_honso(phanso b) {
+Honso chuyen_phanso_sang_honso(Phanso b)
+{
 	rutgon_phanso(b);
-	honso a;
-	if (b.tu <0) {
+	Honso a;
+	if (b.tu < 0)
+	{
 		b.tu = -b.tu;
 		a.pn = -b.tu / b.mau;
 		a.tu = b.tu % b.mau;
 		a.mau = b.mau;
-		if (a.pn == 0)a.tu = -a.tu;
+		if (a.pn == 0)
+			a.tu = -a.tu;
 	}
-	else {
+	else
+	{
 		a.pn = b.tu / b.mau;
 		a.tu = b.tu % b.mau;
 		a.mau = b.mau;
 	}
 	return a;
 }
-istream& operator>>(istream& is, honso& b) {
-	do { is >> b.pn >> b.tu >> b.mau; } while (is && b.mau == 0);
+istream &operator>>(istream &is, Honso &b)
+{
+	do
+	{
+		is >> b.pn >> b.tu >> b.mau;
+	} while (is && b.mau == 0);
 	return is;
 }
-ostream& operator<<(ostream& os, honso a) {
-	honso b = chuyen_phanso_sang_honso(chuyen_honso_sang_phanso(a));
-	if (b.tu == 0)os << b.pn;
-	else if (b.pn == 0)os << b.tu << "/" << b.mau;
-	else os << b.pn << " " << b.tu << "/" << b.mau;
+ostream &operator<<(ostream &os, Honso a)
+{
+	Honso b = chuyen_phanso_sang_honso(chuyen_honso_sang_phanso(a));
+	if (b.tu == 0)
+		os << b.pn;
+	else if (b.pn == 0)
+		os << b.tu << "/" << b.mau;
+	else
+		os << b.pn << " " << b.tu << "/" << b.mau;
 	return os;
 }
-honso operator+(honso a, honso b) {
+Honso operator+(Honso a, Honso b)
+{
 	return chuyen_phanso_sang_honso(chuyen_honso_sang_phanso(a) + chuyen_honso_sang_phanso(b));
 }
-honso operator-(honso a, honso b) {
+Honso operator-(Honso a, Honso b)
+{
 	return chuyen_phanso_sang_honso(chuyen_honso_sang_phanso(a) - chuyen_honso_sang_phanso(b));
 }
-honso operator*(honso a, honso b) {
+Honso operator*(Honso a, Honso b)
+{
 	return chuyen_phanso_sang_honso(chuyen_honso_sang_phanso(a) * chuyen_honso_sang_phanso(b));
 }
-honso operator/(honso a, honso b) {
+Honso operator/(Honso a, Honso b)
+{
 	return chuyen_phanso_sang_honso(chuyen_honso_sang_phanso(a) / chuyen_honso_sang_phanso(b));
 }
-bool operator==(honso a, honso b) {
+bool operator==(Honso a, Honso b)
+{
 	return chuyen_honso_sang_phanso(a) == chuyen_honso_sang_phanso(b);
 }
-bool operator!=(honso a, honso b) {
+bool operator!=(Honso a, Honso b)
+{
 	return !(a == b);
 }
-honso operator-(honso a) {
+Honso operator-(Honso a)
+{
 	return chuyen_phanso_sang_honso(-chuyen_honso_sang_phanso(a));
 }
-bool operator==(honso a, int n) {
+bool operator==(Honso a, int n)
+{
 	return chuyen_honso_sang_phanso(a) == n;
 }

@@ -1,27 +1,28 @@
-#ifndef honso_h
-#define honso_h
-#include<iostream>
+#ifndef Honso_h
+#define Honso_h
+#include <iostream>
 #include "phanso.h"
 typedef long long ll;
 using namespace std;
-struct honso : phanso {
+struct Honso : Phanso
+{
 	ll pn;
 };
-phanso chuyen_honso_sang_phanso(honso b);
-honso chuyen_phanso_sang_honso(phanso a);
+Phanso chuyen_honso_sang_phanso(Honso b);
+Honso chuyen_phanso_sang_honso(Phanso a);
 
-istream& operator>>(istream& is, honso& a);
-ostream& operator<<(ostream& os, honso a);
+istream &operator>>(istream &is, Honso &a);
+ostream &operator<<(ostream &os, Honso a);
 
-honso operator+(honso a, honso b);
-honso operator-(honso a, honso b);
-honso operator*(honso a, honso b);
-honso operator/(honso a, honso b);
+Honso operator+(Honso a, Honso b);
+Honso operator-(Honso a, Honso b);
+Honso operator*(Honso a, Honso b);
+Honso operator/(Honso a, Honso b);
 
-bool operator==(honso a, honso b);
-bool operator!=(honso a, honso b);
+bool operator==(Honso a, Honso b);
+bool operator!=(Honso a, Honso b);
 
-honso operator-(honso b);
-bool operator==(honso a, int n);
+Honso operator-(Honso b);
+bool operator==(Honso a, int n);
 
 #endif
