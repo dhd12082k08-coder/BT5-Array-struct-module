@@ -9,7 +9,7 @@
 #include "Matran.h"
 using namespace std;
 const string File_lich_su = "lichsu.txt";
-void luuLichSu(const string &noiDung)
+void luuLichSu(const string &noiDung) 
 {
     ofstream f(File_lich_su, ios::app);
     if (f)
@@ -28,14 +28,14 @@ void xemLichSu()
     cout << "Lich su giai\n"
          << f.rdbuf();
 }
-inline bool nghiemKhongHopLe(const Matran &x) { return x.n == 0; } // khi ma_tran_nghich_dao n = 
+inline bool nghiemKhongHopLe(const Matran &x) { return x.n == 0; } // khi ma_tran_nghich_dao trả về n = 0, các trường hợp khác luôn hợp lệ
 template <typename T> bool nghiemKhongHopLe(const T &) { return false; }
 template <typename T>
 void giaiTrenLoaiMien(int loaiPt, const string &loaiMien)
 {
     T a{}, b{}, c{}, d{}, x{};
     ketQua kq;
-    ostringstream chuoiTam; // in ra màn hình và lưu vào file .txt
+    ostringstream chuoiTam; // dùng khi in ra màn hình và lưu vào file .txt
     chuoiTam << "Mien: " << loaiMien << "\n";
     if (loaiPt == 1)
     {
