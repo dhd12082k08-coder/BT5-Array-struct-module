@@ -28,7 +28,7 @@ void xemLichSu()
     cout << "Lich su giai\n"
          << f.rdbuf();
 }
-inline bool nghiemKhongHopLe(const Matran &x) { return x.n == 0; }
+inline bool nghiemKhongHopLe(const Matran &x) { return x.n == 0; } // khi ma_tran_nghich_dao n = 
 template <typename T> bool nghiemKhongHopLe(const T &) { return false; }
 template <typename T>
 void giaiTrenLoaiMien(int loaiPt, const string &loaiMien)
@@ -56,6 +56,8 @@ void giaiTrenLoaiMien(int loaiPt, const string &loaiMien)
     chuoiTam << "Ket qua: ";
     if (kq == ketQua::Nghiemduynhat)
         chuoiTam << "x = " << x << "\n";
+    else if (kq == ketQua::Nghiemduynhat && nghiemKhongHopLe(x))
+        chuoiTam << "Ma tran he so khong kha nghich (vo nghiem hoac vo so nghiem)\n";
     else if (kq == ketQua::Vosonghiem)
         chuoiTam << "Vo so nghiem\n";
     else
