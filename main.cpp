@@ -54,10 +54,10 @@ void giaiTrenLoaiMien(int loaiPt, const string &loaiMien)
         kq = giaiPt2ve(a, b, c, d, x);
     }
     chuoiTam << "Ket qua: ";
-    if (kq == ketQua::Nghiemduynhat)
-        chuoiTam << "x = " << x << "\n";
-    else if (kq == ketQua::Nghiemduynhat && nghiemKhongHopLe(x))
+    if (kq == ketQua::Nghiemduynhat && nghiemKhongHopLe(x))
         chuoiTam << "Ma tran he so khong kha nghich (vo nghiem hoac vo so nghiem)\n";
+    else if (kq == ketQua::Nghiemduynhat)
+        chuoiTam << "x = " << x << "\n";
     else if (kq == ketQua::Vosonghiem)
         chuoiTam << "Vo so nghiem\n";
     else
