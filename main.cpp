@@ -45,7 +45,7 @@ void giaiTrenLoaiMien (int loaiPt, const string &loaiMien) {
         chuoiTam << "Ax + B = Cx + D\n" << "A = " << a << "\nB = " << b << "\nC = " << c << "\n D = " << d << "\n";
         kq = giaiPt2ve (a,b,c,d,x);
     }
-    chuoiTam << "Ket qua = ";
+    chuoiTam << "Ket qua: ";
     if (kq == ketQua::Nghiemduynhat && nghiemKhongHopLe(x))
         chuoiTam << "Ma tran he so khong kha nghich";
     else if (kq == ketQua::Nghiemduynhat) 
