@@ -28,7 +28,7 @@ void xemLichSu()
     cout << "Lich su giai\n"
          << f.rdbuf();
 }
-inline bool nghiemKhongHopLe(const ma_tran &x) { return x.n == 0; }
+inline bool nghiemKhongHopLe(const Matran &x) { return x.n == 0; }
 template <typename T> bool nghiemKhongHopLe(const T &) { return false; }
 template <typename T>
 void giaiTrenLoaiMien(int loaiPt, const string &loaiMien)
