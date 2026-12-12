@@ -41,7 +41,7 @@ void giaiTrenLoaiMien(int loaiPt, const string &loaiMien)
     if (loaiPt == 1)
     {
         cout << "Nhap he so a,b: \n";
-        cin >> a >> b;
+        cin >> a >> "\n" >> b;
         chuoiTam << "Ax + B = 0\n"
                  << "A = " << a << "\nB = " << b << "\n";
         kq = giaiPT1ve(a, b, x);
@@ -49,7 +49,7 @@ void giaiTrenLoaiMien(int loaiPt, const string &loaiMien)
     else
     {
         cout << "Nhap vao cac he so A,B,C,D: \n";
-        cin >> a >> b >> c >> d;
+        cin >> a >> "\n" >> b >> "\n" >> c >> "\n" >> d;
         chuoiTam << "Ax + B = Cx + D\n"
                  << "A = " << a << "\nB = " << b << "\nC = " << c << "\n D = " << d << "\n";
         kq = giaiPt2ve(a, b, c, d, x);
@@ -93,7 +93,10 @@ int main()
             switch (mien)
             {
             case 1:
-                giaiTrenLoaiMien<Phanso>(chonHanhDong, "Phan so");
+                if (chonHanhDong == 1)
+                    // Mẫu số là 0, vô nghiệm
+
+                    giaiTrenLoaiMien<Phanso>(chonHanhDong, "Phan so");
                 break;
             case 2:
                 giaiTrenLoaiMien<Honso>(chonHanhDong, "Hon so");
@@ -105,6 +108,14 @@ int main()
                 giaiTrenLoaiMien<double>(chonHanhDong, "So thuc");
                 break;
             case 5:
+                int n;
+                cout << "Nhap cap n cua ma tran (1 <= n <= 4): ";
+                cin >> n;
+                if (n < 1 || n > 4)
+                {
+                    cout << "Cap n khong hop le. Vui long nhap lai.\n";
+                    break;
+                }
                 giaiTrenLoaiMien<Matran>(chonHanhDong, "Ma tran vuong");
                 break;
             default:

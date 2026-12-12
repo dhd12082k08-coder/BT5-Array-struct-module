@@ -1,11 +1,8 @@
 #ifndef Matran_H
 #define Matran_H
-
 #include <iostream>
 #include <cmath>
-
 using namespace std;
-
 struct Matran
 {
     int n;

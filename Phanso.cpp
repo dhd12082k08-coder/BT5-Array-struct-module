@@ -11,7 +11,7 @@ ll ucln(ll a, ll b)
 	return ucln(b, a % b);
 }
 // Rut gon phan so toi gian va chuan hoa dau (mau luon duong)
-void rutgon_phanso(Phanso& a)
+void rutgon_phanso(Phanso &a)
 {
 	ll u = ucln(llabs(a.tu), llabs(a.mau));
 	if (u == 0)
@@ -25,17 +25,20 @@ void rutgon_phanso(Phanso& a)
 	}
 }
 // Nhap: tu, mau (mau = 0 thi nhap lai)
-istream& operator>>(istream& is, Phanso& a)
+istream &operator>>(istream &is, Phanso &a)
 {
 	do
 	{
 		is >> a.tu >> a.mau;
+		if (is && a.mau == 0)
+			cout << "Mau so khong duoc bang 0. Nhap lai tu va mau: ";
 	} while (is && a.mau == 0);
-	rutgon_phanso(a);
+	if (is)
+		rutgon_phanso(a);
 	return is;
 }
 // Xuat phan so, neu chia het thi in so nguyen (vd 4/2 -> 2)
-ostream& operator<<(ostream& os, Phanso a)
+ostream &operator<<(ostream &os, Phanso a)
 {
 	rutgon_phanso(a);
 	if (a.tu % a.mau != 0)
