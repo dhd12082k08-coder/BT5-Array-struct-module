@@ -4,7 +4,7 @@
 #include <stdexcept>
 #include <istream>
 #include <ostream>
-Sophuc::Sophuc(double thuc, double ao) : thuc(thuc), ao(ao) {}
+Sophuc::Sophuc(double thuc, double ao) : thuc(thuc), ao(ao) {} // khai bao thuc, ao
 // - Số Phức vì nghiệm ở solver.h là x = -b/a
 Sophuc Sophuc::operator-() const
 {
@@ -32,7 +32,7 @@ Sophuc Sophuc::operator/(const Sophuc &So2) const
     double mau = So2.thuc * So2.thuc + So2.ao * So2.ao;
     if (mau < 1e-9)
     {
-        throw std::invalid_argument("Mẫu số quá nhỏ"); // Lỗi số không chia được cho 0
+        throw std::invalid_argument("Mẫu số quá nhỏ"); // throw báo lỗi bằng ngoại lệ vì còn các trường hợp vô nghiệm.
     }
     return Sophuc((thuc * So2.thuc + ao * So2.ao) / mau, (ao * So2.thuc - thuc * So2.ao) / mau);
 }
@@ -57,7 +57,7 @@ std::ostream &operator<<(std::ostream &out, const Sophuc &z)
     }
     else
     {
-        out << " - " << -z.ao << "i";
+        out << " - " << -z.ao << "i"; // In ra kết quả đẹp hơn
     }
     return out;
 }
