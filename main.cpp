@@ -57,8 +57,7 @@ void giaiTrenLoaiMien(int loaiPt, const string &loaiMien)
 <<<<<<< HEAD
     chuoiTam << "Ket qua = ";
     if (kq == ketQua::Nghiemduynhat)
-        == == == =
-                     chuoiTam << "Ket qua: ";
+        chuoiTam << "Ket qua: ";
     if (kq == ketQua::Nghiemduynhat && nghiemKhongHopLe(x))
         chuoiTam << "Ma tran he so khong kha nghich (vo nghiem hoac vo so nghiem)\n";
     else if (kq == ketQua::Nghiemduynhat)
@@ -76,7 +75,7 @@ int main()
     int chonHanhDong;
     do
     {
-        cout << "Menu";
+        cout << "\nMenu";
         cout << "\n1. Phuong trinh bac nhat 1 ve: Ax + B = 0";
         cout << "\n2. Phuong trinh bac nhat 2 ve: Ax + B = Cx + D";
         cout << "\n3. Xem lich su";
