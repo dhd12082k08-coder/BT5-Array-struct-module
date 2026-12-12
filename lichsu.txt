@@ -1,0 +1,40 @@
+Mien: Phan so
+Ax + B = 0
+A = 2/3
+B = 1/2
+Ket qua: x = -3/4
+
+Mien: So phuc
+Ax + B = 0
+A = 0 + 0i
+B = 0 + 0i
+Ket qua: Vo so nghiem
+
+Mien: Phan so
+Ax + B = 0
+A = 1/2
+B = 2/3
+Ket qua: x = -4/3
+
+Mien: So thuc
+Ax + B = Cx + D
+A = 1
+B = 3
+C = 4
+ D = 5
+Ket qua: x = -0.666667
+
+Mien: So thuc
+Ax + B = Cx + D
+A = 1
+B = 2
+C = 3
+ D = 4
+Ket qua: x = -1
+
+Mien: Phan so
+Ax + B = 0
+A = 1/2
+B = 2/3
+Ket qua: x = -4/3
+
