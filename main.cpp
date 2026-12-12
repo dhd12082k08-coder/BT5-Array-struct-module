@@ -40,8 +40,10 @@ void giaiTrenLoaiMien(int loaiPt, const string &loaiMien)
     chuoiTam << "Mien: " << loaiMien << "\n";
     if (loaiPt == 1)
     {
-        cout << "Nhap he so a,b: \n";
-        cin >> a >> "\n" >> b;
+        cout << "Nhap he so a:\n";
+        cin >> a;
+        cout << "Nhap he so b:\n";
+        cin >> b;
         chuoiTam << "Ax + B = 0\n"
                  << "A = " << a << "\nB = " << b << "\n";
         kq = giaiPT1ve(a, b, x);
@@ -49,7 +51,14 @@ void giaiTrenLoaiMien(int loaiPt, const string &loaiMien)
     else
     {
         cout << "Nhap vao cac he so A,B,C,D: \n";
-        cin >> a >> "\n" >> b >> "\n" >> c >> "\n" >> d;
+        cout << "A = ";
+        cin >> a;
+        cout << "B = ";
+        cin >> b;
+        cout << "C = ";
+        cin >> c;
+        cout << "D = ";
+        cin >> d;
         chuoiTam << "Ax + B = Cx + D\n"
                  << "A = " << a << "\nB = " << b << "\nC = " << c << "\n D = " << d << "\n";
         kq = giaiPt2ve(a, b, c, d, x);
